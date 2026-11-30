@@ -30,7 +30,7 @@ func TestOrganizationUsageCostListWithOptionalParams(t *testing.T) {
 		Granularity:    together.OrganizationUsageCostListParamsGranularityDay,
 		Limit:          together.Int(1),
 		Month:          together.String("7321-06"),
-		OrganizationID: together.String("x"),
+		OrganizationID: together.String("organization_id"),
 	})
 	if err != nil {
 		var apierr *together.Error

@@ -34,10 +34,9 @@ func NewOrganizationUsageCostService(opts ...option.RequestOption) (r Organizati
 	return
 }
 
-// Returns an organization's billing usage for a month as cost-annotated line items
-// grouped into time windows. Finalized windows are returned through the end of
-// yesterday at daily granularity, or the last completed hour at hourly granularity
-// (UTC).
+// Returns billing usage for the project associated with the authentication token.
+// Finalized usage is grouped into line items through the end of yesterday at daily
+// granularity or the last completed hour at hourly granularity (UTC).
 func (r *OrganizationUsageCostService) List(ctx context.Context, query OrganizationUsageCostListParams, opts ...option.RequestOption) (res *pagination.CursorPagination[BillingUsageWindow], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.Options, opts)
@@ -55,10 +54,9 @@ func (r *OrganizationUsageCostService) List(ctx context.Context, query Organizat
 	return res, nil
 }
 
-// Returns an organization's billing usage for a month as cost-annotated line items
-// grouped into time windows. Finalized windows are returned through the end of
-// yesterday at daily granularity, or the last completed hour at hourly granularity
-// (UTC).
+// Returns billing usage for the project associated with the authentication token.
+// Finalized usage is grouped into line items through the end of yesterday at daily
+// granularity or the last completed hour at hourly granularity (UTC).
 func (r *OrganizationUsageCostService) ListAutoPaging(ctx context.Context, query OrganizationUsageCostListParams, opts ...option.RequestOption) *pagination.CursorPaginationAutoPager[BillingUsageWindow] {
 	return pagination.NewCursorPaginationAutoPager(r.List(ctx, query, opts...))
 }
@@ -73,10 +71,7 @@ type OrganizationUsageCostListParams struct {
 	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
 	// Billing month in YYYY-MM format. Defaults to the current month, which returns
 	// data through yesterday (daily) or the last completed hour (hourly).
-	Month param.Opt[string] `query:"month,omitzero" json:"-"`
-	// Organization to report on. Usage is always reported for the organization that
-	// owns the API key, so this is optional; supplying an ID that is not that
-	// organization returns 403.
+	Month          param.Opt[string] `query:"month,omitzero" json:"-"`
 	OrganizationID param.Opt[string] `query:"organization_id,omitzero" json:"-"`
 	// Time window size for rows. 'hour' returns ~24x more rows than 'day'.
 	//
