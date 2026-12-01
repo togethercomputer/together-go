@@ -27,8 +27,11 @@ func TestEndpointNewWithOptionalParams(t *testing.T) {
 		option.WithAPIKey("My API Key"),
 	)
 	_, err := client.Endpoints.New(context.TODO(), together.EndpointNewParams{
-		ProjectID:  together.String("projectId"),
-		Name:       "name",
+		ProjectID: together.String("projectId"),
+		Name:      "name",
+		IPAllowlist: together.EndpointIPAllowlistParam{
+			Cidrs: []string{"string"},
+		},
 		Visibility: together.EndpointNewParamsVisibilityVisibilityPrivate,
 	})
 	if err != nil {
@@ -87,7 +90,10 @@ func TestEndpointUpdateWithOptionalParams(t *testing.T) {
 			ProjectID:  together.String("projectId"),
 			UpdateMask: together.String("updateMask"),
 			Etag:       together.String("etag"),
-			Name:       together.String("name"),
+			IPAllowlist: together.EndpointIPAllowlistParam{
+				Cidrs: []string{"string"},
+			},
+			Name: together.String("name"),
 			TrafficSplit: []together.EndpointTrafficSplitEntryParam{{
 				DeploymentID: "deploymentId",
 				Weight:       0,

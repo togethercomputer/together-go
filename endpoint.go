@@ -690,6 +690,9 @@ type Endpoint struct {
 	Visibility EndpointVisibility `json:"visibility" api:"required"`
 	// ID of the currently active rollout in an in-flight state, including paused.
 	ActiveRolloutID string `json:"activeRolloutId"`
+	// Addresses allowed to call an endpoint for inference. While an endpoint has a
+	// list, inference requests from an address not on it are refused with HTTP 403.
+	IPAllowlist EndpointIPAllowlist `json:"ipAllowlist"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID              respjson.Field
@@ -703,6 +706,7 @@ type Endpoint struct {
 		UpdatedAt       respjson.Field
 		Visibility      respjson.Field
 		ActiveRolloutID respjson.Field
+		IPAllowlist     respjson.Field
 		ExtraFields     map[string]respjson.Field
 		raw             string
 	} `json:"-"`
@@ -1044,6 +1048,56 @@ const (
 	EndpointDeploymentSummaryTrafficModeTrafficModeLive   EndpointDeploymentSummaryTrafficMode = "TRAFFIC_MODE_LIVE"
 	EndpointDeploymentSummaryTrafficModeTrafficModeShadow EndpointDeploymentSummaryTrafficMode = "TRAFFIC_MODE_SHADOW"
 )
+
+// Addresses allowed to call an endpoint for inference. While an endpoint has a
+// list, inference requests from an address not on it are refused with HTTP 403.
+type EndpointIPAllowlist struct {
+	// At most 200 IPv4 or IPv6 addresses or CIDR ranges, such as `203.0.113.7` or
+	// `203.0.113.0/24`. Responses return each entry as a CIDR range in canonical form
+	// (`203.0.113.7/32`).
+	Cidrs []string `json:"cidrs" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Cidrs       respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r EndpointIPAllowlist) RawJSON() string { return r.JSON.raw }
+func (r *EndpointIPAllowlist) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// ToParam converts this EndpointIPAllowlist to a EndpointIPAllowlistParam.
+//
+// Warning: the fields of the param type will not be present. ToParam should only
+// be used at the last possible moment before sending a request. Test for this with
+// EndpointIPAllowlistParam.Overrides()
+func (r EndpointIPAllowlist) ToParam() EndpointIPAllowlistParam {
+	return param.Override[EndpointIPAllowlistParam](json.RawMessage(r.RawJSON()))
+}
+
+// Addresses allowed to call an endpoint for inference. While an endpoint has a
+// list, inference requests from an address not on it are refused with HTTP 403.
+//
+// The property Cidrs is required.
+type EndpointIPAllowlistParam struct {
+	// At most 200 IPv4 or IPv6 addresses or CIDR ranges, such as `203.0.113.7` or
+	// `203.0.113.0/24`. Responses return each entry as a CIDR range in canonical form
+	// (`203.0.113.7/32`).
+	Cidrs []string `json:"cidrs,omitzero" api:"required"`
+	paramObj
+}
+
+func (r EndpointIPAllowlistParam) MarshalJSON() (data []byte, err error) {
+	type shadow EndpointIPAllowlistParam
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *EndpointIPAllowlistParam) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
 
 // Capacity weight assigned to one deployment in an endpoint's live traffic split.
 type EndpointTrafficSplitEntry struct {
@@ -2315,6 +2369,9 @@ type EndpointNewParams struct {
 	ProjectID param.Opt[string] `path:"projectId,omitzero" api:"required" json:"-"`
 	// Inference-addressable endpoint name to create.
 	Name string `json:"name" api:"required"`
+	// Addresses allowed to call an endpoint for inference. While an endpoint has a
+	// list, inference requests from an address not on it are refused with HTTP 403.
+	IPAllowlist EndpointIPAllowlistParam `json:"ipAllowlist,omitzero"`
 	// Who can discover the endpoint. `VISIBILITY_PRIVATE` restricts it to the project;
 	// `VISIBILITY_INTERNAL` shares it with the organization.
 	//
@@ -2360,6 +2417,9 @@ type EndpointUpdateParams struct {
 	Etag param.Opt[string] `json:"etag,omitzero"`
 	// Updated endpoint string.
 	Name param.Opt[string] `json:"name,omitzero"`
+	// Addresses allowed to call an endpoint for inference. While an endpoint has a
+	// list, inference requests from an address not on it are refused with HTTP 403.
+	IPAllowlist EndpointIPAllowlistParam `json:"ipAllowlist,omitzero"`
 	// Replacement live traffic split. Use an empty list to stop routing live traffic.
 	TrafficSplit []EndpointTrafficSplitEntryParam `json:"trafficSplit,omitzero"`
 	// Who can discover the endpoint. `VISIBILITY_PRIVATE` restricts it to the project;
