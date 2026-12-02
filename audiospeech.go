@@ -62,12 +62,10 @@ type AudioSpeechNewParams struct {
 	// The name of the model to query.
 	//
 	// [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models)
-	// The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M -
-	// canopylabs/orpheus-3b-0.1-ft
+	// The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M
 	Model AudioSpeechNewParamsModel `json:"model,omitzero" api:"required"`
 	// The voice to use for generating the audio. The voices supported are different
-	// for each model. For eg - for canopylabs/orpheus-3b-0.1-ft, one of the voices
-	// supported is tara, for hexgrad/Kokoro-82M, one of the voices supported is
+	// for each model. For eg - for hexgrad/Kokoro-82M, one of the voices supported is
 	// af_alloy and for cartesia/sonic, one of the voices supported is "friendly
 	// sidekick".
 	//
@@ -86,8 +84,8 @@ type AudioSpeechNewParams struct {
 	// codes must be lowercase (e.g., `zh-hk` for Cantonese).
 	Language param.Opt[string] `json:"language,omitzero"`
 	// Sampling rate in Hz for the output audio. Cartesia and Minimax models respect
-	// this parameter. Orpheus and Kokoro models always output at 24000 Hz regardless
-	// of this setting.
+	// this parameter. Kokoro models always output at 24000 Hz regardless of this
+	// setting.
 	SampleRate param.Opt[int64] `json:"sample_rate,omitzero"`
 	// Bitrate of the MP3 audio output in bits per second. Only applicable when
 	// response_format is mp3. Higher values produce better audio quality at larger
@@ -98,8 +96,8 @@ type AudioSpeechNewParams struct {
 	// Additional model-specific parameters that fine-tune speech generation behavior.
 	ExtraParams AudioSpeechNewParamsExtraParams `json:"extra_params,omitzero"`
 	// Audio encoding of response. Only applicable when response_format is raw or pcm.
-	// Cartesia models respect this parameter and support all values. Orpheus, Kokoro,
-	// and Minimax models always return pcm_s16le regardless of this setting.
+	// Cartesia models respect this parameter and support all values. Kokoro and
+	// Minimax models always return pcm_s16le regardless of this setting.
 	//
 	// Any of "pcm_f32le", "pcm_s16le", "pcm_mulaw", "pcm_alaw".
 	ResponseEncoding AudioSpeechNewParamsResponseEncoding `json:"response_encoding,omitzero"`
@@ -122,14 +120,12 @@ func (r *AudioSpeechNewParams) UnmarshalJSON(data []byte) error {
 // The name of the model to query.
 //
 // [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models)
-// The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M -
-// canopylabs/orpheus-3b-0.1-ft
+// The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M
 type AudioSpeechNewParamsModel string
 
 const (
-	AudioSpeechNewParamsModelCartesiaSonic            AudioSpeechNewParamsModel = "cartesia/sonic"
-	AudioSpeechNewParamsModelHexgradKokoro82M         AudioSpeechNewParamsModel = "hexgrad/Kokoro-82M"
-	AudioSpeechNewParamsModelCanopylabsOrpheus3b0_1Ft AudioSpeechNewParamsModel = "canopylabs/orpheus-3b-0.1-ft"
+	AudioSpeechNewParamsModelCartesiaSonic    AudioSpeechNewParamsModel = "cartesia/sonic"
+	AudioSpeechNewParamsModelHexgradKokoro82M AudioSpeechNewParamsModel = "hexgrad/Kokoro-82M"
 )
 
 // Additional model-specific parameters that fine-tune speech generation behavior.
@@ -150,8 +146,8 @@ func (r *AudioSpeechNewParamsExtraParams) UnmarshalJSON(data []byte) error {
 }
 
 // Audio encoding of response. Only applicable when response_format is raw or pcm.
-// Cartesia models respect this parameter and support all values. Orpheus, Kokoro,
-// and Minimax models always return pcm_s16le regardless of this setting.
+// Cartesia models respect this parameter and support all values. Kokoro and
+// Minimax models always return pcm_s16le regardless of this setting.
 type AudioSpeechNewParamsResponseEncoding string
 
 const (

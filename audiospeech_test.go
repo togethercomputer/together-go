@@ -28,7 +28,7 @@ func TestAudioSpeechNewWithOptionalParams(t *testing.T) {
 	)
 	resp, err := client.Audio.Speech.New(context.TODO(), together.AudioSpeechNewParams{
 		Input:   "input",
-		Model:   together.AudioSpeechNewParamsModelCanopylabsOrpheus3b0_1Ft,
+		Model:   together.AudioSpeechNewParamsModelHexgradKokoro82M,
 		Voice:   "voice",
 		BitRate: 32000,
 		ExtraParams: together.AudioSpeechNewParamsExtraParams{
