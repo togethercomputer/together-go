@@ -56,6 +56,7 @@ func TestModelConfigListWithOptionalParams(t *testing.T) {
 	_, err := client.Models.Configs.List(context.TODO(), together.ModelConfigListParams{
 		ProjectID:        together.String("projectId"),
 		After:            together.String("after"),
+		Channel:          together.ModelConfigListParamsChannelConfigChannelStable,
 		Limit:            together.Int(0),
 		ReferenceModel:   together.String("referenceModel"),
 		ReferenceModelID: together.String("referenceModelId"),

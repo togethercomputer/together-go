@@ -180,6 +180,11 @@ type Config struct {
 	ReferenceModelID string `json:"referenceModelId" api:"required"`
 	// Hardware and runtime selectors used to place and configure replicas.
 	Selectors []Selector `json:"selectors" api:"required"`
+	// Release channels the revision belongs to, regardless of which channel was
+	// listed. `CONFIG_CHANNEL_RC` marks the newest certified revision of its config.
+	//
+	// Any of "CONFIG_CHANNEL_STABLE", "CONFIG_CHANNEL_RC".
+	Channels []string `json:"channels"`
 	// Resource name of the draft model, using
 	// `projects/{draftProject}/models/{modelId}`; empty when speculative decoding is
 	// not enabled.
@@ -192,6 +197,7 @@ type Config struct {
 		ReferenceModel   respjson.Field
 		ReferenceModelID respjson.Field
 		Selectors        respjson.Field
+		Channels         respjson.Field
 		DraftModel       respjson.Field
 		ExtraFields      map[string]respjson.Field
 		raw              string
@@ -248,6 +254,14 @@ type ModelConfigListParams struct {
 	// Deprecated. Use `referenceModel`. Reference model identifier filter; if both are
 	// set, they must agree.
 	ReferenceModelID param.Opt[string] `query:"referenceModelId,omitzero" json:"-"`
+	// Release channel to list. `CONFIG_CHANNEL_STABLE` lists each Model Garden
+	// profile's pinned revision, plus the newest certified revision of configs the
+	// Garden never pins; the first page carries every pinned row on top of `limit`, so
+	// later pages may run short. When omitted, lists the newest certified revision of
+	// each config.
+	//
+	// Any of "CONFIG_CHANNEL_STABLE".
+	Channel ModelConfigListParamsChannel `query:"channel,omitzero" json:"-"`
 	paramObj
 }
 
@@ -258,3 +272,14 @@ func (r ModelConfigListParams) URLQuery() (v url.Values, err error) {
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
 	})
 }
+
+// Release channel to list. `CONFIG_CHANNEL_STABLE` lists each Model Garden
+// profile's pinned revision, plus the newest certified revision of configs the
+// Garden never pins; the first page carries every pinned row on top of `limit`, so
+// later pages may run short. When omitted, lists the newest certified revision of
+// each config.
+type ModelConfigListParamsChannel string
+
+const (
+	ModelConfigListParamsChannelConfigChannelStable ModelConfigListParamsChannel = "CONFIG_CHANNEL_STABLE"
+)
