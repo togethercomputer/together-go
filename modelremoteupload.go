@@ -54,7 +54,7 @@ func (r *ModelRemoteUploadService) New(ctx context.Context, params ModelRemoteUp
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/uploads", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/models/uploads", url.PathEscape(params.ProjectID.Value))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -76,7 +76,7 @@ func (r *ModelRemoteUploadService) Get(ctx context.Context, id string, query Mod
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/uploads/%s", query.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/models/uploads/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -96,7 +96,7 @@ func (r *ModelRemoteUploadService) List(ctx context.Context, params ModelRemoteU
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/uploads", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/models/uploads", url.PathEscape(params.ProjectID.Value))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -131,7 +131,7 @@ func (r *ModelRemoteUploadService) Events(ctx context.Context, id string, params
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/uploads/%s/events", params.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/models/uploads/%s/events", url.PathEscape(params.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, params, &res, opts...)
 	return res, err
 }

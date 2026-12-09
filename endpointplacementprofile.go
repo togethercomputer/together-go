@@ -54,7 +54,7 @@ func (r *EndpointPlacementProfileService) Get(ctx context.Context, id string, qu
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/placement-profiles/%s", query.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/placement-profiles/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -74,7 +74,7 @@ func (r *EndpointPlacementProfileService) List(ctx context.Context, params Endpo
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/placement-profiles", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/placement-profiles", url.PathEscape(params.ProjectID.Value))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err

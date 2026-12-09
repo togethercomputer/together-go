@@ -61,7 +61,7 @@ func (r *ClusterService) Get(ctx context.Context, clusterID string, opts ...opti
 		err = errors.New("missing required cluster_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/compute/clusters/%s", clusterID)
+	path := fmt.Sprintf("v1/compute/clusters/%s", url.PathEscape(clusterID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -73,7 +73,7 @@ func (r *ClusterService) Update(ctx context.Context, clusterID string, body Clus
 		err = errors.New("missing required cluster_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/compute/clusters/%s", clusterID)
+	path := fmt.Sprintf("v1/compute/clusters/%s", url.PathEscape(clusterID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -93,7 +93,7 @@ func (r *ClusterService) Delete(ctx context.Context, clusterID string, opts ...o
 		err = errors.New("missing required cluster_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/compute/clusters/%s", clusterID)
+	path := fmt.Sprintf("v1/compute/clusters/%s", url.PathEscape(clusterID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
 	return res, err
 }

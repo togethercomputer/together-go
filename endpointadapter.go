@@ -60,7 +60,7 @@ func (r *EndpointAdapterService) New(ctx context.Context, params EndpointAdapter
 		err = errors.New("missing required deploymentId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters", params.ProjectID.Value, params.EndpointID, params.DeploymentID)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(params.DeploymentID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -90,7 +90,7 @@ func (r *EndpointAdapterService) Get(ctx context.Context, id string, query Endpo
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters/%s", query.ProjectID.Value, query.EndpointID, query.DeploymentID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(query.EndpointID), url.PathEscape(query.DeploymentID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -120,7 +120,7 @@ func (r *EndpointAdapterService) Update(ctx context.Context, id string, params E
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters/%s", params.ProjectID.Value, params.EndpointID, params.DeploymentID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(params.DeploymentID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPatch, path, params, &res, opts...)
 	return res, err
 }
@@ -147,7 +147,7 @@ func (r *EndpointAdapterService) List(ctx context.Context, endpointID string, de
 		err = errors.New("missing required deploymentId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters", params.ProjectID.Value, endpointID, deploymentID)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters", url.PathEscape(params.ProjectID.Value), url.PathEscape(endpointID), url.PathEscape(deploymentID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -190,7 +190,7 @@ func (r *EndpointAdapterService) Delete(ctx context.Context, id string, params E
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters/%s", params.ProjectID.Value, params.EndpointID, params.DeploymentID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/deployments/%s/adapters/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(params.DeploymentID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, params, &res, opts...)
 	return res, err
 }

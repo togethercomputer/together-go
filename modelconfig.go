@@ -56,7 +56,7 @@ func (r *ModelConfigService) Get(ctx context.Context, id string, query ModelConf
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/configs/%s", query.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/configs/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -79,7 +79,7 @@ func (r *ModelConfigService) List(ctx context.Context, params ModelConfigListPar
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/configs", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/configs", url.PathEscape(params.ProjectID.Value))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
