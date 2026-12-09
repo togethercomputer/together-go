@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"slices"
 	"time"
 
@@ -51,7 +52,7 @@ func (r *BetaJigSecretService) Get(ctx context.Context, id string, opts ...optio
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/deployments/secrets/%s", id)
+	path := fmt.Sprintf("v1/deployments/secrets/%s", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -63,7 +64,7 @@ func (r *BetaJigSecretService) Update(ctx context.Context, id string, body BetaJ
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/deployments/secrets/%s", id)
+	path := fmt.Sprintf("v1/deployments/secrets/%s", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPatch, path, body, &res, opts...)
 	return res, err
 }
@@ -83,7 +84,7 @@ func (r *BetaJigSecretService) Delete(ctx context.Context, id string, opts ...op
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/deployments/secrets/%s", id)
+	path := fmt.Sprintf("v1/deployments/secrets/%s", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
 	return res, err
 }

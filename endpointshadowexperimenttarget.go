@@ -59,7 +59,7 @@ func (r *EndpointShadowExperimentTargetService) New(ctx context.Context, params 
 		err = errors.New("missing required experimentId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets", params.ProjectID.Value, params.EndpointID, params.ExperimentID)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(params.ExperimentID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -89,7 +89,7 @@ func (r *EndpointShadowExperimentTargetService) Get(ctx context.Context, id stri
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets/%s", query.ProjectID.Value, query.EndpointID, query.ExperimentID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(query.EndpointID), url.PathEscape(query.ExperimentID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -119,7 +119,7 @@ func (r *EndpointShadowExperimentTargetService) Update(ctx context.Context, id s
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets/%s", params.ProjectID.Value, params.EndpointID, params.ExperimentID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(params.ExperimentID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPatch, path, params, &res, opts...)
 	return res, err
 }
@@ -146,7 +146,7 @@ func (r *EndpointShadowExperimentTargetService) List(ctx context.Context, endpoi
 		err = errors.New("missing required experimentId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets", params.ProjectID.Value, endpointID, experimentID)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets", url.PathEscape(params.ProjectID.Value), url.PathEscape(endpointID), url.PathEscape(experimentID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -189,7 +189,7 @@ func (r *EndpointShadowExperimentTargetService) Delete(ctx context.Context, id s
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets/%s", params.ProjectID.Value, params.EndpointID, params.ExperimentID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/shadowExperiments/%s/targets/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(params.ExperimentID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, params, &res, opts...)
 	return res, err
 }

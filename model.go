@@ -57,7 +57,7 @@ func (r *ModelService) New(ctx context.Context, params ModelNewParams, opts ...o
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/models", url.PathEscape(params.ProjectID.Value))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -79,7 +79,7 @@ func (r *ModelService) Get(ctx context.Context, id string, query ModelGetParams,
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/%s", query.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/models/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -101,7 +101,7 @@ func (r *ModelService) Update(ctx context.Context, id string, params ModelUpdate
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/%s", params.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/models/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPatch, path, params, &res, opts...)
 	return res, err
 }
@@ -122,7 +122,7 @@ func (r *ModelService) List(ctx context.Context, params ModelListParams, opts ..
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/models", url.PathEscape(params.ProjectID.Value))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -159,7 +159,7 @@ func (r *ModelService) Delete(ctx context.Context, id string, body ModelDeletePa
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/%s", body.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/models/%s", url.PathEscape(body.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
 	return res, err
 }
@@ -181,7 +181,7 @@ func (r *ModelService) ListFiles(ctx context.Context, id string, params ModelLis
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/%s/files", params.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/models/%s/files", url.PathEscape(params.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, params, &res, opts...)
 	return res, err
 }
@@ -196,7 +196,7 @@ func (r *ModelService) ListOrgScoped(ctx context.Context, organizationID string,
 		err = errors.New("missing required organizationId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/organizations/%s/models", organizationID)
+	path := fmt.Sprintf("v2/organizations/%s/models", url.PathEscape(organizationID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -231,7 +231,7 @@ func (r *ModelService) ListRevisions(ctx context.Context, id string, query Model
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/models/%s/revisions", query.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/models/%s/revisions", url.PathEscape(query.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -274,7 +274,7 @@ func (r *ModelService) GetOrgModel(ctx context.Context, organizationID string, m
 		err = errors.New("missing required modelId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/organizations/%s/models/%s", organizationID, modelID)
+	path := fmt.Sprintf("v2/organizations/%s/models/%s", url.PathEscape(organizationID), url.PathEscape(modelID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -287,7 +287,7 @@ func (r *ModelService) GetSupported(ctx context.Context, id string, opts ...opti
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/supported-models/%s", id)
+	path := fmt.Sprintf("v2/supported-models/%s", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

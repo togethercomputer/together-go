@@ -68,7 +68,7 @@ func (r *EndpointService) New(ctx context.Context, params EndpointNewParams, opt
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/endpoints", url.PathEscape(params.ProjectID.Value))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -90,7 +90,7 @@ func (r *EndpointService) Get(ctx context.Context, id string, query EndpointGetP
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s", query.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -113,7 +113,7 @@ func (r *EndpointService) Update(ctx context.Context, id string, params Endpoint
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s", params.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPatch, path, params, &res, opts...)
 	return res, err
 }
@@ -132,7 +132,7 @@ func (r *EndpointService) List(ctx context.Context, params EndpointListParams, o
 		err = errors.New("missing required projectId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints", params.ProjectID.Value)
+	path := fmt.Sprintf("v2/projects/%s/endpoints", url.PathEscape(params.ProjectID.Value))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -167,7 +167,7 @@ func (r *EndpointService) Delete(ctx context.Context, id string, params Endpoint
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s", params.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, params, &res, opts...)
 	return res, err
 }
@@ -190,7 +190,7 @@ func (r *EndpointService) Analytics(ctx context.Context, id string, params Endpo
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/analytics", params.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/analytics", url.PathEscape(params.ProjectID.Value), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, params, &res, opts...)
 	return res, err
 }
@@ -215,7 +215,7 @@ func (r *EndpointService) ListEvents(ctx context.Context, id string, params Endp
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/events", params.ProjectID.Value, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/events", url.PathEscape(params.ProjectID.Value), url.PathEscape(id))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -245,7 +245,7 @@ func (r *EndpointService) ListOrgScoped(ctx context.Context, organizationID stri
 		err = errors.New("missing required organizationId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/organizations/%s/endpoints", organizationID)
+	path := fmt.Sprintf("v2/organizations/%s/endpoints", url.PathEscape(organizationID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

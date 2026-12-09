@@ -56,7 +56,7 @@ func (r *ClusterStorageService) Get(ctx context.Context, volumeID string, opts .
 		err = errors.New("missing required volume_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/compute/clusters/storage/volumes/%s", volumeID)
+	path := fmt.Sprintf("v1/compute/clusters/storage/volumes/%s", url.PathEscape(volumeID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -85,7 +85,7 @@ func (r *ClusterStorageService) Delete(ctx context.Context, volumeID string, opt
 		err = errors.New("missing required volume_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/compute/clusters/storage/volumes/%s", volumeID)
+	path := fmt.Sprintf("v1/compute/clusters/storage/volumes/%s", url.PathEscape(volumeID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
 	return res, err
 }

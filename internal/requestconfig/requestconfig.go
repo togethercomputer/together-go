@@ -122,7 +122,10 @@ func NewRequestConfig(ctx context.Context, method string, u string, body any, ds
 		}
 		params := q.Encode()
 		if params != "" {
-			parsed, _ := url.Parse(u)
+			parsed, err := url.Parse(u)
+			if err != nil {
+				return nil, err
+			}
 			if parsed.RawQuery != "" {
 				parsed.RawQuery = parsed.RawQuery + "&" + params
 				u = parsed.String()

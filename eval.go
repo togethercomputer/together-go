@@ -55,7 +55,7 @@ func (r *EvalService) Get(ctx context.Context, id string, opts ...option.Request
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/evaluation/%s", id)
+	path := fmt.Sprintf("v1/evaluation/%s", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -75,7 +75,7 @@ func (r *EvalService) Status(ctx context.Context, id string, opts ...option.Requ
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/evaluation/%s/status", id)
+	path := fmt.Sprintf("v1/evaluation/%s/status", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

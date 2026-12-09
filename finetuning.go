@@ -55,7 +55,7 @@ func (r *FineTuningService) Get(ctx context.Context, id string, opts ...option.R
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/fine-tunes/%s", id)
+	path := fmt.Sprintf("v1/fine-tunes/%s", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -76,7 +76,7 @@ func (r *FineTuningService) Delete(ctx context.Context, id string, opts ...optio
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/fine-tunes/%s", id)
+	path := fmt.Sprintf("v1/fine-tunes/%s", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
 	return res, err
 }
@@ -89,7 +89,7 @@ func (r *FineTuningService) Cancel(ctx context.Context, id string, opts ...optio
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/fine-tunes/%s/cancel", id)
+	path := fmt.Sprintf("v1/fine-tunes/%s/cancel", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -118,7 +118,7 @@ func (r *FineTuningService) ListCheckpoints(ctx context.Context, id string, opts
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/fine-tunes/%s/checkpoints", id)
+	path := fmt.Sprintf("v1/fine-tunes/%s/checkpoints", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -130,7 +130,7 @@ func (r *FineTuningService) ListEvents(ctx context.Context, id string, opts ...o
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/fine-tunes/%s/events", id)
+	path := fmt.Sprintf("v1/fine-tunes/%s/events", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -143,7 +143,7 @@ func (r *FineTuningService) ListMetrics(ctx context.Context, id string, query Fi
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/fine-tunes/%s/metrics", id)
+	path := fmt.Sprintf("v1/fine-tunes/%s/metrics", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -173,7 +173,7 @@ func (r *FineTuningService) GetTokenizedDataset(ctx context.Context, id string, 
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v1/fine-tunes/%s/download-tokenized-dataset", id)
+	path := fmt.Sprintf("v1/fine-tunes/%s/download-tokenized-dataset", url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

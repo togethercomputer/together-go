@@ -57,7 +57,7 @@ func (r *EndpointRolloutService) New(ctx context.Context, endpointID string, par
 		err = errors.New("missing required endpointId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts", params.ProjectID.Value, endpointID)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts", url.PathEscape(params.ProjectID.Value), url.PathEscape(endpointID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -83,7 +83,7 @@ func (r *EndpointRolloutService) Get(ctx context.Context, id string, query Endpo
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s", query.ProjectID.Value, query.EndpointID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s", url.PathEscape(query.ProjectID.Value), url.PathEscape(query.EndpointID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -107,7 +107,7 @@ func (r *EndpointRolloutService) List(ctx context.Context, endpointID string, pa
 		err = errors.New("missing required endpointId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts", params.ProjectID.Value, endpointID)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts", url.PathEscape(params.ProjectID.Value), url.PathEscape(endpointID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, params, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -147,7 +147,7 @@ func (r *EndpointRolloutService) Delete(ctx context.Context, id string, params E
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s", params.ProjectID.Value, params.EndpointID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, params, &res, opts...)
 	return res, err
 }
@@ -176,7 +176,7 @@ func (r *EndpointRolloutService) Cancel(ctx context.Context, id string, params E
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/cancel", params.ProjectID.Value, params.EndpointID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/cancel", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -203,7 +203,7 @@ func (r *EndpointRolloutService) Pause(ctx context.Context, id string, params En
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/pause", params.ProjectID.Value, params.EndpointID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/pause", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -227,7 +227,7 @@ func (r *EndpointRolloutService) PreviewDefaults(ctx context.Context, endpointID
 		err = errors.New("missing required endpointId parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/preview-defaults", params.ProjectID.Value, endpointID)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/preview-defaults", url.PathEscape(params.ProjectID.Value), url.PathEscape(endpointID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -253,7 +253,7 @@ func (r *EndpointRolloutService) Promote(ctx context.Context, id string, params 
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/promote", params.ProjectID.Value, params.EndpointID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/promote", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -279,7 +279,7 @@ func (r *EndpointRolloutService) Resume(ctx context.Context, id string, params E
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/resume", params.ProjectID.Value, params.EndpointID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/resume", url.PathEscape(params.ProjectID.Value), url.PathEscape(params.EndpointID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
 	return res, err
 }
@@ -304,7 +304,7 @@ func (r *EndpointRolloutService) Start(ctx context.Context, id string, body Endp
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/start", body.ProjectID.Value, body.EndpointID, id)
+	path := fmt.Sprintf("v2/projects/%s/endpoints/%s/rollouts/%s/start", url.PathEscape(body.ProjectID.Value), url.PathEscape(body.EndpointID), url.PathEscape(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
