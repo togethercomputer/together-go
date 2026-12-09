@@ -24,6 +24,7 @@ type ChatCompletionChunk string // Always "chat.completion.chunk"
 type Embedding string           // Always "embedding"
 type File string                // Always "file"
 type FineTuneEvent string       // Always "fine-tune-event"
+type Fixed string               // Always "fixed"
 type JsonObject string          // Always "json_object"
 type JsonSchema string          // Always "json_schema"
 type List string                // Always "list"
@@ -34,6 +35,7 @@ type Revision string            // Always "revision"
 type RevisionEvent string       // Always "revision_event"
 type Text string                // Always "text"
 type TextCompletion string      // Always "text.completion"
+type Usage string               // Always "usage"
 type Usd string                 // Always "USD"
 type UserJwt string             // Always "user_jwt"
 type UserOrgJwt string          // Always "user_org_jwt"
@@ -45,6 +47,7 @@ func (c ChatCompletionChunk) Default() ChatCompletionChunk { return "chat.comple
 func (c Embedding) Default() Embedding                     { return "embedding" }
 func (c File) Default() File                               { return "file" }
 func (c FineTuneEvent) Default() FineTuneEvent             { return "fine-tune-event" }
+func (c Fixed) Default() Fixed                             { return "fixed" }
 func (c JsonObject) Default() JsonObject                   { return "json_object" }
 func (c JsonSchema) Default() JsonSchema                   { return "json_schema" }
 func (c List) Default() List                               { return "list" }
@@ -55,6 +58,7 @@ func (c Revision) Default() Revision                       { return "revision" }
 func (c RevisionEvent) Default() RevisionEvent             { return "revision_event" }
 func (c Text) Default() Text                               { return "text" }
 func (c TextCompletion) Default() TextCompletion           { return "text.completion" }
+func (c Usage) Default() Usage                             { return "usage" }
 func (c Usd) Default() Usd                                 { return "USD" }
 func (c UserJwt) Default() UserJwt                         { return "user_jwt" }
 func (c UserOrgJwt) Default() UserOrgJwt                   { return "user_org_jwt" }
@@ -66,6 +70,7 @@ func (c ChatCompletionChunk) MarshalJSON() ([]byte, error) { return marshalStrin
 func (c Embedding) MarshalJSON() ([]byte, error)           { return marshalString(c) }
 func (c File) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c FineTuneEvent) MarshalJSON() ([]byte, error)       { return marshalString(c) }
+func (c Fixed) MarshalJSON() ([]byte, error)               { return marshalString(c) }
 func (c JsonObject) MarshalJSON() ([]byte, error)          { return marshalString(c) }
 func (c JsonSchema) MarshalJSON() ([]byte, error)          { return marshalString(c) }
 func (c List) MarshalJSON() ([]byte, error)                { return marshalString(c) }
@@ -76,6 +81,7 @@ func (c Revision) MarshalJSON() ([]byte, error)            { return marshalStrin
 func (c RevisionEvent) MarshalJSON() ([]byte, error)       { return marshalString(c) }
 func (c Text) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c TextCompletion) MarshalJSON() ([]byte, error)      { return marshalString(c) }
+func (c Usage) MarshalJSON() ([]byte, error)               { return marshalString(c) }
 func (c Usd) MarshalJSON() ([]byte, error)                 { return marshalString(c) }
 func (c UserJwt) MarshalJSON() ([]byte, error)             { return marshalString(c) }
 func (c UserOrgJwt) MarshalJSON() ([]byte, error)          { return marshalString(c) }
