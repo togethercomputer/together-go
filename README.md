@@ -346,12 +346,19 @@ _, err := client.Chat.Completions.New(context.TODO(), together.ChatCompletionNew
 if err != nil {
 	var apierr *together.Error
 	if errors.As(err, &apierr) {
-		println(string(apierr.DumpRequest(true)))  // Prints the serialized HTTP request
-		println(string(apierr.DumpResponse(true))) // Prints the serialized HTTP response
+		// Credential headers (Authorization, api-key, cookie, …) are redacted.
+		// Bodies are not — avoid logging dumps if the request/response may
+		// contain secrets (e.g. third-party tokens in the JSON body).
+		println(string(apierr.DumpRequest(true)))
+		println(string(apierr.DumpResponse(true)))
 	}
 	panic(err.Error()) // GET "/v1/chat/completions": 400 Bad Request { ... }
 }
 ```
+
+`DumpRequest` / `DumpResponse` redact sensitive headers the same way as
+`option.WithDebugLog`. Request and response bodies are left intact and may
+still contain secrets.
 
 When other errors occur, they are returned unwrapped; for example,
 if HTTP transport fails, you might receive `*url.Error` wrapping `*net.OpError`.
