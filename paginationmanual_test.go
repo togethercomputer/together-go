@@ -24,12 +24,12 @@ func TestManualPagination(t *testing.T) {
 		option.WithBaseURL(baseURL),
 		option.WithAPIKey("My API Key"),
 	)
-	page, err := client.Organization.Usage.Costs.List(context.TODO(), together.OrganizationUsageCostListParams{})
+	page, err := client.Organization.Billing.ListUsage(context.TODO(), together.OrganizationBillingListUsageParams{})
 	if err != nil {
 		t.Fatalf("err should be nil: %s", err.Error())
 	}
-	for _, cost := range page.Data {
-		t.Logf("%+v\n", cost.Date)
+	for _, billing := range page.Data {
+		t.Logf("%+v\n", billing.Date)
 	}
 	// The mock server isn't going to give us real pagination
 	page, err = page.GetNextPage()
@@ -37,8 +37,8 @@ func TestManualPagination(t *testing.T) {
 		t.Fatalf("err should be nil: %s", err.Error())
 	}
 	if page != nil {
-		for _, cost := range page.Data {
-			t.Logf("%+v\n", cost.Date)
+		for _, billing := range page.Data {
+			t.Logf("%+v\n", billing.Date)
 		}
 	}
 }

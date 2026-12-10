@@ -104,6 +104,12 @@ Methods:
 
 # Organization
 
+## Billing
+
+Methods:
+
+- <code title="get /v1/org/billing/usage">client.Organization.Billing.<a href="https://pkg.go.dev/github.com/togethercomputer/together-go#OrganizationBillingService.ListUsage">ListUsage</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, query <a href="https://pkg.go.dev/github.com/togethercomputer/together-go">together</a>.<a href="https://pkg.go.dev/github.com/togethercomputer/together-go#OrganizationBillingListUsageParams">OrganizationBillingListUsageParams</a>) (\*<a href="https://pkg.go.dev/github.com/togethercomputer/together-go/packages/pagination">pagination</a>.<a href="https://pkg.go.dev/github.com/togethercomputer/together-go/packages/pagination#CursorPagination">CursorPagination</a>[<a href="https://pkg.go.dev/github.com/togethercomputer/together-go">together</a>.<a href="https://pkg.go.dev/github.com/togethercomputer/together-go#BillingUsageWindow">BillingUsageWindow</a>], <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
 ## Usage
 
 Response Types:

@@ -132,10 +132,12 @@ func (r *BillingUsageLineItemUnionAppliedCredit) UnmarshalJSON(data []byte) erro
 	return apijson.UnmarshalRoot(data, r)
 }
 
+// Paginated billing usage for one organization and month.
 type BillingUsageReport struct {
 	// Billing month (YYYY-MM).
-	BillingPeriod string       `json:"billing_period" api:"required"`
-	Currency      constant.Usd `json:"currency" default:"USD"`
+	BillingPeriod string `json:"billing_period" api:"required"`
+	// Currency of the reported costs. Always `USD`.
+	Currency constant.Usd `json:"currency" default:"USD"`
 	// Time windows containing usage line items.
 	Data []BillingUsageWindow `json:"data" api:"required"`
 	// Start of the earliest time window with usage in the month (UTC, ISO 8601); null
@@ -146,8 +148,9 @@ type BillingUsageReport struct {
 	// page.
 	LatestWindowEnd time.Time `json:"latest_window_end" api:"required" format:"date-time"`
 	// Opaque cursor for the next page; null when this is the last page.
-	NextCursor string        `json:"next_cursor" api:"required"`
-	Object     constant.List `json:"object" default:"list"`
+	NextCursor string `json:"next_cursor" api:"required"`
+	// Object type. Always `list`.
+	Object constant.List `json:"object" default:"list"`
 	// ID of the organization the report belongs to.
 	OrganizationID string `json:"organization_id" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -171,6 +174,7 @@ func (r *BillingUsageReport) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
+// Usage line items for one time window.
 type BillingUsageWindow struct {
 	// Day this window covers (UTC, YYYY-MM-DD). Present for both granularities.
 	Date string `json:"date" api:"required"`

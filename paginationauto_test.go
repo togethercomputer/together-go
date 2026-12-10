@@ -24,11 +24,11 @@ func TestAutoPagination(t *testing.T) {
 		option.WithBaseURL(baseURL),
 		option.WithAPIKey("My API Key"),
 	)
-	iter := client.Organization.Usage.Costs.ListAutoPaging(context.TODO(), together.OrganizationUsageCostListParams{})
+	iter := client.Organization.Billing.ListUsageAutoPaging(context.TODO(), together.OrganizationBillingListUsageParams{})
 	// The mock server isn't going to give us real pagination
 	for i := 0; i < 3 && iter.Next(); i++ {
-		cost := iter.Current()
-		t.Logf("%+v\n", cost.Date)
+		billing := iter.Current()
+		t.Logf("%+v\n", billing.Date)
 	}
 	if err := iter.Err(); err != nil {
 		t.Fatalf("err should be nil: %s", err.Error())

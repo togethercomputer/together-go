@@ -14,6 +14,7 @@ import (
 // the [NewOrganizationService] method instead.
 type OrganizationService struct {
 	Options []option.RequestOption
+	Billing OrganizationBillingService
 	Usage   OrganizationUsageService
 }
 
@@ -23,6 +24,7 @@ type OrganizationService struct {
 func NewOrganizationService(opts ...option.RequestOption) (r OrganizationService) {
 	r = OrganizationService{}
 	r.Options = opts
+	r.Billing = NewOrganizationBillingService(opts...)
 	r.Usage = NewOrganizationUsageService(opts...)
 	return
 }
