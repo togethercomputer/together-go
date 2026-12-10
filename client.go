@@ -162,10 +162,11 @@ func (r *Client) Delete(ctx context.Context, path string, params any, res any, o
 }
 
 // Returns identity information for the authenticated caller. Accepts project API
-// keys and user session JWTs. The response `type` indicates which fields are
-// present. For project-scoped credentials, `project.slug` can be used with an
-// endpoint slug as `<project_slug>/<endpoint_slug>` to form the `model` value in
-// dedicated endpoint inference calls.
+// keys, organization API keys, and user session JWTs. The response `type`
+// indicates which fields are present. For project-scoped credentials,
+// `project.slug` can be used with an endpoint slug as
+// `<project_slug>/<endpoint_slug>` to form the `model` value in dedicated endpoint
+// inference calls.
 func (r *Client) Whoami(ctx context.Context, opts ...option.RequestOption) (res *WhoamiResponseUnion, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v3/whoami"
