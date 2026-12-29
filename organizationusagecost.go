@@ -36,7 +36,8 @@ func NewOrganizationUsageCostService(opts ...option.RequestOption) (r Organizati
 
 // Returns billing usage for the project associated with the authentication token.
 // Finalized usage is grouped into line items through the end of yesterday at daily
-// granularity or the last completed hour at hourly granularity (UTC).
+// granularity or the last completed hour at hourly granularity (UTC). For
+// organization-wide usage across all projects, use `GET /v1/org/billing/usage`.
 func (r *OrganizationUsageCostService) List(ctx context.Context, query OrganizationUsageCostListParams, opts ...option.RequestOption) (res *pagination.CursorPagination[BillingUsageWindow], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.Options, opts)
@@ -56,7 +57,8 @@ func (r *OrganizationUsageCostService) List(ctx context.Context, query Organizat
 
 // Returns billing usage for the project associated with the authentication token.
 // Finalized usage is grouped into line items through the end of yesterday at daily
-// granularity or the last completed hour at hourly granularity (UTC).
+// granularity or the last completed hour at hourly granularity (UTC). For
+// organization-wide usage across all projects, use `GET /v1/org/billing/usage`.
 func (r *OrganizationUsageCostService) ListAutoPaging(ctx context.Context, query OrganizationUsageCostListParams, opts ...option.RequestOption) *pagination.CursorPaginationAutoPager[BillingUsageWindow] {
 	return pagination.NewCursorPaginationAutoPager(r.List(ctx, query, opts...))
 }

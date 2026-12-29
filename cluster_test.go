@@ -271,6 +271,39 @@ func TestClusterDelete(t *testing.T) {
 	}
 }
 
+func TestClusterCheckCapacityWithOptionalParams(t *testing.T) {
+	baseURL := "http://localhost:4010"
+	if envURL, ok := os.LookupEnv("TEST_API_BASE_URL"); ok {
+		baseURL = envURL
+	}
+	if !testutil.CheckTestServer(t, baseURL) {
+		return
+	}
+	client := together.NewClient(
+		option.WithBaseURL(baseURL),
+		option.WithAPIKey("My API Key"),
+	)
+	_, err := client.Clusters.CheckCapacity(context.TODO(), together.ClusterCheckCapacityParams{
+		ProjectID:           "project_id",
+		CapacityPoolID:      together.String("capacity_pool_id"),
+		DecommissionAt:      together.Time(time.Now()),
+		DurationDays:        together.Int(0),
+		InstanceClusterID:   together.String("instance_cluster_id"),
+		InstanceType:        together.String("instance_type"),
+		NumGPUs:             together.Int(0),
+		ProvisionAt:         together.Time(time.Now()),
+		Region:              together.String("region"),
+		SharedVolumeSizeGib: together.Int(0),
+	})
+	if err != nil {
+		var apierr *together.Error
+		if errors.As(err, &apierr) {
+			t.Log(string(apierr.DumpRequest(true)))
+		}
+		t.Fatalf("err should be nil: %s", err.Error())
+	}
+}
+
 func TestClusterListRegions(t *testing.T) {
 	baseURL := "http://localhost:4010"
 	if envURL, ok := os.LookupEnv("TEST_API_BASE_URL"); ok {

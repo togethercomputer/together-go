@@ -98,6 +98,16 @@ func (r *ClusterService) Delete(ctx context.Context, clusterID string, opts ...o
 	return res, err
 }
 
+// Check whether a GPU cluster of a given size fits on available capacity before
+// you create or resize it. Omit `region` or `instance_type` to check across all of
+// them.
+func (r *ClusterService) CheckCapacity(ctx context.Context, query ClusterCheckCapacityParams, opts ...option.RequestOption) (res *ClusterCheckCapacityResponse, err error) {
+	opts = slices.Concat(r.Options, opts)
+	path := "v1/compute/clusters/capacity/check"
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
+	return res, err
+}
+
 // List regions and corresponding supported driver versions
 func (r *ClusterService) ListRegions(ctx context.Context, opts ...option.RequestOption) (res *ClusterListRegionsResponse, err error) {
 	opts = slices.Concat(r.Options, opts)
@@ -995,6 +1005,48 @@ type ClusterDeleteResponse struct {
 // Returns the unmodified JSON received from the API
 func (r ClusterDeleteResponse) RawJSON() string { return r.JSON.raw }
 func (r *ClusterDeleteResponse) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ClusterCheckCapacityResponse struct {
+	// Most GPUs available in a single capacity pool.
+	CapacityPoolGPUCapacity int64 `json:"capacity_pool_gpu_capacity" api:"required"`
+	// IDs of the capacity pools a cluster matching the request fits in.
+	CapacityPoolIDs []string `json:"capacity_pool_ids" api:"required"`
+	// Most shared storage available in a single capacity pool, in GiB.
+	CapacityPoolSharedStorageCapacity int64 `json:"capacity_pool_shared_storage_capacity" api:"required"`
+	// Most GPUs available to a single cluster.
+	GPUCapacity int64 `json:"gpu_capacity" api:"required"`
+	// Whether a cluster matching the request fits on available capacity.
+	HasCapacity bool `json:"has_capacity" api:"required"`
+	// Whether a cluster matching the request fits in one of your organization's
+	// capacity pools.
+	HasCapacityPoolCapacity bool `json:"has_capacity_pool_capacity" api:"required"`
+	// Whether preemptible GPUs are offered for the requested region and GPU type.
+	PreemptibleEligible bool `json:"preemptible_eligible" api:"required"`
+	// Most preemptible GPUs a single cluster can add on top of its other GPUs.
+	PreemptibleGPUCapacity int64 `json:"preemptible_gpu_capacity" api:"required"`
+	// Most shared storage available to a single cluster, in GiB.
+	SharedStorageCapacity int64 `json:"shared_storage_capacity" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		CapacityPoolGPUCapacity           respjson.Field
+		CapacityPoolIDs                   respjson.Field
+		CapacityPoolSharedStorageCapacity respjson.Field
+		GPUCapacity                       respjson.Field
+		HasCapacity                       respjson.Field
+		HasCapacityPoolCapacity           respjson.Field
+		PreemptibleEligible               respjson.Field
+		PreemptibleGPUCapacity            respjson.Field
+		SharedStorageCapacity             respjson.Field
+		ExtraFields                       map[string]respjson.Field
+		raw                               string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r ClusterCheckCapacityResponse) RawJSON() string { return r.JSON.raw }
+func (r *ClusterCheckCapacityResponse) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
@@ -2133,6 +2185,49 @@ type ClusterListParams struct {
 
 // URLQuery serializes [ClusterListParams]'s query parameters as `url.Values`.
 func (r ClusterListParams) URLQuery() (v url.Values, err error) {
+	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		NestedFormat: apiquery.NestedQueryFormatBrackets,
+	})
+}
+
+type ClusterCheckCapacityParams struct {
+	// ID of the project the cluster belongs to. Capacity pools reserved for the
+	// project's organization count toward the result.
+	//
+	// Use [option.WithProjectID] on the client to set a global default for this field.
+	ProjectID string `query:"project_id" api:"required" json:"-"`
+	// Limit the check to this capacity pool.
+	CapacityPoolID param.Opt[string] `query:"capacity_pool_id,omitzero" json:"-"`
+	// End of the reservation window, in RFC 3339 format. When neither this nor
+	// `duration_days` is set, the window is open-ended and the check reports the least
+	// capacity available at any point after `provision_at`.
+	DecommissionAt param.Opt[time.Time] `query:"decommission_at,omitzero" format:"date-time" json:"-"`
+	// Length of the reservation in days, counted from `provision_at`, or from now when
+	// `provision_at` is omitted. Can't be combined with `decommission_at`.
+	DurationDays param.Opt[int64] `query:"duration_days,omitzero" json:"-"`
+	// ID of an existing cluster you plan to scale up. Set it when checking capacity
+	// for a resize.
+	InstanceClusterID param.Opt[string] `query:"instance_cluster_id,omitzero" json:"-"`
+	// GPU type to check, from the `supported_instance_types` field of
+	// `client.clusters.list_regions()`, for example `H100_SXM`. Omit to check all GPU
+	// types.
+	InstanceType param.Opt[string] `query:"instance_type,omitzero" json:"-"`
+	// Number of GPUs the cluster needs.
+	NumGPUs param.Opt[int64] `query:"num_gpus,omitzero" json:"-"`
+	// Start of the reservation window, in RFC 3339 format.
+	ProvisionAt param.Opt[time.Time] `query:"provision_at,omitzero" format:"date-time" json:"-"`
+	// Region to check, from the `name` field of `client.clusters.list_regions()`. Omit
+	// to check all regions.
+	Region param.Opt[string] `query:"region,omitzero" json:"-"`
+	// Shared storage the cluster needs, in GiB.
+	SharedVolumeSizeGib param.Opt[int64] `query:"shared_volume_size_gib,omitzero" json:"-"`
+	paramObj
+}
+
+// URLQuery serializes [ClusterCheckCapacityParams]'s query parameters as
+// `url.Values`.
+func (r ClusterCheckCapacityParams) URLQuery() (v url.Values, err error) {
 	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
 		ArrayFormat:  apiquery.ArrayQueryFormatComma,
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
