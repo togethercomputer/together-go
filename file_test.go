@@ -39,7 +39,7 @@ func TestFileGet(t *testing.T) {
 	}
 }
 
-func TestFileList(t *testing.T) {
+func TestFileListWithOptionalParams(t *testing.T) {
 	baseURL := "http://localhost:4010"
 	if envURL, ok := os.LookupEnv("TEST_API_BASE_URL"); ok {
 		baseURL = envURL
@@ -51,7 +51,9 @@ func TestFileList(t *testing.T) {
 		option.WithBaseURL(baseURL),
 		option.WithAPIKey("My API Key"),
 	)
-	_, err := client.Files.List(context.TODO())
+	_, err := client.Files.List(context.TODO(), together.FileListParams{
+		IncludeDeleted: together.Bool(true),
+	})
 	if err != nil {
 		var apierr *together.Error
 		if errors.As(err, &apierr) {

@@ -15,8 +15,10 @@ import (
 
 	"github.com/togethercomputer/together-go/internal/apiform"
 	"github.com/togethercomputer/together-go/internal/apijson"
+	"github.com/togethercomputer/together-go/internal/apiquery"
 	"github.com/togethercomputer/together-go/internal/requestconfig"
 	"github.com/togethercomputer/together-go/option"
+	"github.com/togethercomputer/together-go/packages/param"
 	"github.com/togethercomputer/together-go/packages/respjson"
 	"github.com/togethercomputer/together-go/shared/constant"
 )
@@ -53,10 +55,10 @@ func (r *FileService) Get(ctx context.Context, id string, opts ...option.Request
 }
 
 // List the metadata for all uploaded data files.
-func (r *FileService) List(ctx context.Context, opts ...option.RequestOption) (res *FileList, err error) {
+func (r *FileService) List(ctx context.Context, query FileListParams, opts ...option.RequestOption) (res *FileList, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v1/files"
-	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
 
@@ -139,6 +141,18 @@ type FileResponse struct {
 	//
 	// Any of "fine-tune", "calibration", "eval", "batch-api".
 	Purpose FilePurpose `json:"purpose" api:"required"`
+	// Unix timestamp in seconds of when the file was deleted. Absent on files that
+	// have not been deleted.
+	DeletedAt int64 `json:"deleted_at"`
+	// Why the file was deleted. `user` means it was deleted by a user request, and
+	// `retention` means it was not used within the file retention period. Absent on
+	// files that have not been deleted.
+	//
+	// Any of "retention", "user".
+	DeletionReason FileResponseDeletionReason `json:"deletion_reason"`
+	// Unix timestamp in seconds of when the file was last uploaded or used by a
+	// request.
+	LastUsedAt int64 `json:"last_used_at"`
 	// Lifecycle state of the file validation pipeline. Files for purposes that do not
 	// require validation skip validation.
 	//
@@ -156,6 +170,9 @@ type FileResponse struct {
 		FileType         respjson.Field
 		Object           respjson.Field
 		Purpose          respjson.Field
+		DeletedAt        respjson.Field
+		DeletionReason   respjson.Field
+		LastUsedAt       respjson.Field
 		ProcessingStatus respjson.Field
 		ValidationReport respjson.Field
 		ExtraFields      map[string]respjson.Field
@@ -168,6 +185,16 @@ func (r FileResponse) RawJSON() string { return r.JSON.raw }
 func (r *FileResponse) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
+
+// Why the file was deleted. `user` means it was deleted by a user request, and
+// `retention` means it was not used within the file retention period. Absent on
+// files that have not been deleted.
+type FileResponseDeletionReason string
+
+const (
+	FileResponseDeletionReasonRetention FileResponseDeletionReason = "retention"
+	FileResponseDeletionReasonUser      FileResponseDeletionReason = "user"
+)
 
 // Lifecycle state of the file validation pipeline. Files for purposes that do not
 // require validation skip validation.
@@ -263,6 +290,21 @@ type FileDeleteResponse struct {
 func (r FileDeleteResponse) RawJSON() string { return r.JSON.raw }
 func (r *FileDeleteResponse) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
+}
+
+type FileListParams struct {
+	// Whether to include deleted files in the list. Deleted files have `deleted_at`
+	// and `deletion_reason` set.
+	IncludeDeleted param.Opt[bool] `query:"include_deleted,omitzero" json:"-"`
+	paramObj
+}
+
+// URLQuery serializes [FileListParams]'s query parameters as `url.Values`.
+func (r FileListParams) URLQuery() (v url.Values, err error) {
+	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		NestedFormat: apiquery.NestedQueryFormatBrackets,
+	})
 }
 
 type FileUploadParams struct {
